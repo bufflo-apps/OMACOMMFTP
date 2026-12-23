@@ -1,0 +1,145 @@
+{
+ "apps": [
+  {
+   "id": "omacommftp",
+   "name": "OMA-CommanderFTP",
+   "kind": "desktop",
+   "latest": "v13",
+   "zip_prefix": "omacommftp",
+   "github": "",
+   "site": "",
+   "links": [],
+   "alarm_seen_version": "",
+   "last_run_method": "",
+   "design": "Classic commander composition (top menu, most actions in right-click menu (few buttons), log window, two file panes, bottom transfer list, right-click menu) in pastel caramel, composition only. Total Commander-style two panes (active pane highlighted, Tab switch, Insert select, Ctrl+U swap, F5 copy/F6 move/F7 mkdir/F8 delete/F2 refresh), separate from OMA SCP explorer style. Connection bar + 3 site tabs + bookmark window, resume checkbox, parallel 1-16 default 16, transfer queue joining one whole-batch total, long bottom transfer window with ONE overall percent (not per file) and total/transferred/remaining size+count, completion stays until closed. Pastel caramel two-pane arrows icon (no face-like elements), caramel theme default, 10 themes, English default/Korean saved, name in title bar only, File/Edit/Tools/Help menu, version in footer.",
+   "features": [
+    "Whole-transfer percent fix: only kind=done events complete an item in batch totals; per-file running/failed/retrying events no longer make overall progress start at 100%",
+    "Sort by size/name/modified: click pane headers, click again reverses, first Size click biggest first, folders first, per-pane sort saved",
+    "Per-file progress rows under whole-transfer percent: name/bar/%/bytes/status per selected file, parallel items independent, folder row shows inner completed count",
+    "Real-time remaining file count for folder transfers (completed inner files reported with byte progress; FTP exact per entry, SSH manifest size-match polling)",
+    "Real-time byte progress for big files (destination size polled 0.5-1s, percent one decimal)",
+    "SFTP ~/ path normalized for transfer (~/a -> a, ~ -> .) - no more /home/z/~/ dest-open failure",
+    "SSH/FTP/local folder double-click fixed (detail=2 open, Enter opens folder, symlink-to-folder enterable)",
+    "Large-file resume retry (4 attempts) + failure reason with exit code on screen",
+    "Real total/transferred/remaining size+count (folders expanded to actual files)",
+    "Size column with B/KB/MB/GB unit",
+    "Ctrl/Shift/checkbox multi-select files+folders both panes, Ctrl+A, Esc",
+    "Bottom transfer window: ONE whole-transfer percent (running + queued), total size/count, transferred size/count, remaining size/count, speed, ETA",
+    "3 site tabs - up to 3 sites connected at once, each tab independent",
+    "Back/forward/up/home icons + mouse back/forward buttons + Alt+arrows",
+    "Right-click menu fixed, includes navigation and bookmark window",
+    "Bookmark separate window with search; import from BuffloExplorer",
+    "Connect delay fixed: FTP EPSV-only retry, SSH ControlMaster reuse, 8s timeout, slow-connect log",
+    "Resume FTP/SFTP, parallel up to 16 auto-reduced, preview+confirm delete/overwrite",
+    "Pastel caramel icon/theme, 10 themes, EN default/KO saved"
+   ],
+   "memo": "Bufflo 2026-12-23: several files at once - per-file count/percent moved normally but whole progress started at 100% completed. Cause: v11 item running events counted as finished in batch. Fixed v12. Xubuntu 24.04 KDE X11 first, Arch KVM next. Renamed OMA Commander FTP -> OMA-CommanderFTP v13 2026-12-24; id kept as omacommftp for history continuity.",
+   "versions": [
+    {
+     "version": "v13",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-CommanderFTP (OMA- distribution naming). No feature change.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "version": "v1",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "First version: commander two-pane FTP/SFTP, bookmarks, resume, parallel max 16 with auto-reduce retry, queue + status card, F-keys, pastel caramel icon, studio json."
+    },
+    {
+     "version": "v2",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Back/forward/up/home + mouse buttons, right-click fix, 3 site tabs, bookmark window, bottom long transfer window with bytes/speed, connect-delay fix."
+    },
+    {
+     "version": "v3",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Bottom transfer window: total/transferred/remaining size+count and one whole-transfer percent (active + queued), not per-file progress."
+    },
+    {
+     "version": "v4",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Real transfer totals: folders expand to actual file count/bytes (local walk, FTP recursive list, SSH find+stat) instead of 1 item / 0 B; size column always B/KB/MB/GB unit; Ctrl/Shift/checkbox multi-select of files+folders fixed in both panes, Ctrl+A/Esc, double-click transfers whole selection."
+    },
+    {
+     "version": "v5",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Large-file (2.7GB) failure fix: SSH keepalive 5s x2 -> 15s x8 (10s stall killed transfers), FTP stall window 30s -> 120s, dropped big files auto-retry with resume (FTP -C -, SFTP reget/reput, 4 attempts, partial kept, FTP partial no longer deleted as folder), size-checked reput/reget, failure reason + exit code shown in transfer window/row/toast."
+    },
+    {
+     "version": "v6",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "SSH folder double-click fix: first click re-render replaced the row so dblclick never fired; second mousedown (detail=2) opens folder (SSH/FTP/local), Enter opens selected folder, SSH ls -laL so symlink-to-folder is enterable, remote path reverts if listing fails, FTP empty-path join fixed."
+    },
+    {
+     "version": "v7",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "SFTP tilde-path fix: put/reput/get/reget and scp paths normalized (~/coreftp-test/ai_search.db -> coreftp-test/ai_search.db, ~ -> .) so SFTP no longer opens /home/z/~/... literally; core test added; local ~ expands to home."
+    },
+    {
+     "version": "v8",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Real-time byte progress: destination size polled during transfer (local file/dir download, SSH stat/du upload, FTP SIZE upload) and sent as in-flight byte events, so one 3.1GB file no longer jumps 0% -> 100%; percent one decimal, speed/ETA from live bytes, resume starts at partial, overwrite does not flash old size."
+    },
+    {
+     "version": "v9",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Compile fix only: added missing match keyword before recursive ftp_download_p result arms in src/ftp_ssh.rs (v8 error at line 319, expected operator found {). No behavior change from v8."
+    },
+    {
+     "version": "v10",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Remaining-count real-time fix: progress events carry completed real files inside folder items (FTP exact per finished entry; SSH folder up/down manifest size-match polling during scp -r), so 360-file folder upload remaining count falls file by file instead of staying until the folder ends. Frontend derives done count from max(filesDone, finished top-level expanded counts), no double count."
+    },
+    {
+     "version": "v11",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Size sorting both panes (click Name/Size/Modified header, again reverses, first Size click biggest first, folders first, exact bytes, per-pane saved) + per-file progress rows: backend job-progress now carries itemIndex/itemBytesDone/itemFilesDone/status (running/done/failed/retrying/cancelled), frontend shows one live row per selected file/folder under the whole-transfer percent; folder row shows inner completed count."
+    },
+    {
+     "version": "v12",
+     "date": "2026-12-23",
+     "status": "최신",
+     "blocked": false,
+     "memo": "",
+     "note": "Whole-transfer percent fix: frontend setProgress only tops an item up to full size/count on kind=done; v11 kind=item running/failed/retrying events (added for per-file rows) were treated as completions, so up to 16 parallel starts added their full size/count and overall percent began at 100% while per-file rows were normal."
+    }
+   ]
+  }
+ ]
+}

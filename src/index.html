@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-CommanderFTP</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="menubar">
+    <div class="menu" data-menu="file"><button class="menu-btn" data-i18n="menuFile">File</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="edit"><button class="menu-btn" data-i18n="menuEdit">Edit</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="tools"><button class="menu-btn" data-i18n="menuTools">Tools</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="help"><button class="menu-btn" data-i18n="menuHelp">Help</button><div class="menu-pop hidden"></div></div>
+    <div class="spacer"></div>
+    <label class="bar-label"><span data-i18n="theme">Theme</span>
+      <select id="theme-sel" title="Theme"></select></label>
+    <button id="lang-btn" class="bar-btn" title="Language / 언어">한국어</button>
+  </nav>
+
+  <section id="sitebar">
+    <div id="site-tabs" role="tablist"></div>
+    <button id="bm-window-btn" data-i18n="bmWindow">★ Bookmarks window</button>
+    <span class="muted" data-i18n="siteHint">3 sites at once — each tab keeps its own connection</span>
+  </section>
+
+  <section id="connbar">
+    <select id="proto" title="Protocol">
+      <option value="ssh">SSH (SFTP/SCP)</option>
+      <option value="ftp">FTP</option>
+    </select>
+    <input id="host" data-i18n-ph="hostPh" placeholder="Host (192.168.0.10)" autocomplete="off">
+    <input id="port" type="number" value="22" title="Port">
+    <input id="user" data-i18n-ph="userPh" placeholder="User" autocomplete="off">
+    <input id="password" type="password" data-i18n-ph="pwPh" placeholder="Password (saved in bookmark)" autocomplete="off">
+    <button id="connect-btn" class="primary" data-i18n="connect">Connect</button>
+    <button id="test-btn" data-i18n="test">Test</button>
+    <button id="disconnect-btn" data-i18n="disconnect">Disconnect</button>
+    <button id="bm-save-btn" data-i18n="bmSave">★ Save bookmark</button>
+    <label class="bar-label"><span data-i18n="conc">Parallel (max 16)</span>
+      <select id="conc"></select></label>
+    <label class="bar-label"><input type="checkbox" id="resume" checked>
+      <span data-i18n="resume">Resume</span></label>
+  </section>
+
+
+  <section id="logwin">
+    <div class="logwin-title" data-i18n="logTitle">Log</div>
+    <pre id="log"></pre>
+  </section>
+  <main id="panes">
+    <section class="pane active-pane" id="local-pane">
+      <header>
+        <span class="pane-title" data-i18n="local">My folder</span>
+        <button class="nav-btn" id="local-back" title="Back (mouse back button)">←</button>
+        <button class="nav-btn" id="local-forward" title="Forward (mouse forward button)">→</button>
+        <button class="nav-btn" id="local-up" title="Up one folder">↑</button>
+        <button class="nav-btn" id="local-home" title="Home">⌂</button>
+        <input id="local-path" autocomplete="off">
+      </header>
+      <div class="pane-tools">
+        <input id="local-filter" data-i18n-ph="filterPh" placeholder="Filter…">
+        <label><input type="checkbox" id="show-hidden"> <span data-i18n="hidden">Hidden</span></label>
+      </div>
+      <div class="list-head"><span></span><button type="button" class="sort-head" data-sort-pane="local" data-sort-key="name">Name</button><button type="button" class="sort-head" data-sort-pane="local" data-sort-key="size">Size</button><button type="button" class="sort-head" data-sort-pane="local" data-sort-key="modified">Modified</button></div>
+      <div class="file-list" id="local-list"></div>
+      <footer id="local-status"></footer>
+    </section>
+
+
+    <section class="pane" id="remote-pane">
+      <header>
+        <span class="pane-title" data-i18n="remote">Remote</span>
+        <button class="nav-btn" id="remote-back" title="Back (mouse back button)">←</button>
+        <button class="nav-btn" id="remote-forward" title="Forward (mouse forward button)">→</button>
+        <button class="nav-btn" id="remote-up" title="Up one folder">↑</button>
+        <button class="nav-btn" id="remote-home" title="Home">⌂</button>
+        <input id="remote-path" value="~" autocomplete="off">
+      </header>
+      <div class="pane-tools">
+        <input id="remote-filter" data-i18n-ph="filterPh" placeholder="Filter…">
+        <span id="remote-state" class="muted"></span>
+      </div>
+      <div class="list-head"><span></span><button type="button" class="sort-head" data-sort-pane="remote" data-sort-key="name">Name</button><button type="button" class="sort-head" data-sort-pane="remote" data-sort-key="size">Size</button><button type="button" class="sort-head" data-sort-pane="remote" data-sort-key="modified">Modified</button></div>
+      <div class="file-list" id="remote-list"></div>
+      <footer id="remote-status"></footer>
+    </section>
+  </main>
+
+  <section id="transfer-list">
+    <div class="transfer-head"><span data-i18n="tlHost">Host</span><span data-i18n="tlDest">Destination</span><span data-i18n="tlType">Type</span><span data-i18n="tlStatus">Status</span><span data-i18n="tlSource">Source</span></div>
+    <div id="transfer-rows"><div class="empty-note" data-i18n="tlEmpty">No transfers yet</div></div>
+    <div id="progress-wrap" class="hidden">
+      <div id="progress-main">
+        <div id="progress-top">
+          <div id="progress-bar"><div id="progress-fill"></div></div>
+          <div id="progress-percent">0%</div>
+        </div>
+        <div id="progress-stats">
+          <div class="progress-stat"><span data-i18n="statTotal">Total size / count</span><strong id="progress-total">0 B · 0 items</strong></div>
+          <div class="progress-stat"><span data-i18n="statCurrent">Transferred size / count</span><strong id="progress-current">0 B · 0 items</strong></div>
+          <div class="progress-stat"><span data-i18n="statRemaining">Remaining size / count</span><strong id="progress-remaining">0 B · 0 items</strong></div>
+        </div>
+        <div id="progress-text"></div>
+        <div id="progress-bytes"></div>
+        <div id="progress-queue"></div>
+        <div id="file-progress-wrap" class="hidden">
+          <div class="file-progress-title" data-i18n="fileProgress">Per-file progress</div>
+          <div id="file-progress-list"></div>
+        </div>
+      </div>
+      <button id="cancel-btn" data-i18n="cancel">Cancel</button>
+      <button id="progress-close" class="hidden" data-i18n="closeBtn">Close</button>
+    </div>
+  </section>
+  <div id="hintbar"><span data-i18n="fkHint">Right-click for menu · Tab: switch pane · F5 copy · F6 move · F7 new folder · F8 delete</span></div>
+  <div id="version">omacommftp-v13 · v0.13.0</div>
+</div>
+
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div id="modal-btns"></div>
+  </div>
+</div>
+<div id="bm-window" class="hidden" role="dialog" aria-label="Bookmarks">
+  <div id="bm-window-box">
+    <header><strong data-i18n="bookmarks">★ Bookmarks</strong>
+      <input id="bm-search" data-i18n-ph="bmSearchPh" placeholder="Search bookmarks…">
+      <button id="bm-import-btn" data-i18n="bmImport">Import from BuffloExplorer</button>
+      <button id="bm-window-close" data-i18n="closeBtn">Close</button></header>
+    <div id="bm-list"></div>
+    <footer class="muted" data-i18n="bmWindowHint">Click a bookmark to connect it in the current site tab.</footer>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<div id="ctxmenu" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

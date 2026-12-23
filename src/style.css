@@ -1,0 +1,213 @@
+/* OMA-CommanderFTP v3 - pastel caramel default, 10 common Bufflo themes (themes.css).
+   Program name lives in the title bar only. Version in the bottom corner. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,"Noto Sans","Noto Sans KR",sans-serif;font-size:14px;
+  background:var(--bg);color:var(--text)}
+#app{display:flex;flex-direction:column;height:100vh;padding:8px;gap:8px}
+.spacer{flex:1}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+button{font:inherit;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:5px 12px;cursor:pointer}
+button:hover{background:var(--hover)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+button.primary:hover{background:var(--accent2)}
+button.danger{color:var(--danger)}
+button:disabled{opacity:.45;cursor:default}
+input,select{font:inherit;background:var(--input);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:5px 9px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+
+/* menu bar */
+#menubar{display:flex;align-items:center;gap:2px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:4px 8px;position:relative;z-index:30}
+.menu{position:relative}
+.menu-btn{border:none;background:transparent;border-radius:8px;padding:5px 12px}
+.menu-btn:hover{background:var(--hover)}
+.menu-pop{position:absolute;top:calc(100% + 4px);left:0;min-width:230px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.menu-pop button{display:flex;width:100%;justify-content:space-between;gap:24px;border:none;
+  background:transparent;text-align:left;border-radius:8px;padding:7px 10px}
+.menu-pop button:hover{background:var(--hover)}
+.menu-pop .sep{border-top:1px solid var(--line-soft);margin:5px 2px}
+.menu-pop .hint{color:var(--muted);font-size:12px}
+.bar-label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.bar-btn{border:none;background:transparent}
+.bar-btn:hover{background:var(--hover)}
+
+/* connection + bookmarks */
+#connbar{display:flex;gap:8px;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:8px}
+#host{flex:2}#user{flex:1}#password{flex:1.4}#port{width:84px}
+#bmbar{display:flex;gap:8px;align-items:center;background:var(--panel2);
+  border:1px solid var(--line-soft);border-radius:12px;padding:6px 8px;min-height:44px}
+.bm-title{font-weight:600;white-space:nowrap}
+#bm-list{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bm-chip{display:inline-flex;gap:2px;align-items:stretch}
+.bm-chip .bm-go{border-radius:9px 0 0 9px}
+.bm-chip .bm-edit,.bm-chip .bm-del{border-radius:0;padding:5px 7px;color:var(--muted)}
+.bm-chip .bm-del{border-radius:0 9px 9px 0}
+.bm-chip small{color:var(--muted)}
+.bm-empty{color:var(--muted)}
+
+/* panes */
+#panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.pane{display:flex;flex-direction:column;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.pane header{display:flex;gap:6px;align-items:center;padding:8px;
+  border-bottom:1px solid var(--line-soft);background:var(--panel2)}
+.pane-title{font-weight:700;white-space:nowrap}
+.pane header input{flex:1}
+.pane-tools{display:flex;gap:6px;align-items:center;padding:6px 8px;
+  border-bottom:1px solid var(--line-soft)}
+.pane-tools input[type=text],.pane-tools>input{flex:1}
+.pane-tools label{display:flex;gap:4px;align-items:center;color:var(--muted);white-space:nowrap}
+.list-head,.file-row{display:grid;grid-template-columns:30px 1fr 92px 150px;gap:8px;
+  align-items:center;padding:5px 10px}
+.list-head{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line-soft)}
+.file-list{flex:1;overflow:auto}
+.file-row{cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:8px;margin:1px 4px}
+.file-row:hover{background:var(--hover)}
+.file-row.sel{background:var(--sel)}
+.file-row .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row .fsize,.file-row .fdate{color:var(--muted);font-size:13px;white-space:nowrap}
+.pane footer{padding:6px 10px;color:var(--muted);border-top:1px solid var(--line-soft);font-size:13px}
+.empty-note{padding:28px 18px;text-align:center;color:var(--muted);line-height:1.6}
+
+#transfer-col{display:flex;flex-direction:column;gap:10px;justify-content:center}
+#transfer-col>button{padding:14px 6px;border-radius:14px}
+#progress-wrap{background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:10px;text-align:center}
+#progress-bar{height:12px;background:var(--panel2);border:1px solid var(--line-soft);
+  border-radius:99px;overflow:hidden}
+#progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+#progress-text{margin:8px 0;color:var(--muted);font-size:13px;word-break:break-all}
+
+#log{margin:0;height:92px;overflow:auto;background:var(--panel);color:var(--muted);
+  border:1px solid var(--line-soft);border-radius:12px;padding:8px 10px;
+  font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+#version{position:fixed;right:12px;bottom:6px;font-size:11px;color:var(--pending);
+  background:var(--footer);padding:1px 7px;border-radius:99px;pointer-events:none}
+
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.32);display:flex;
+  align-items:center;justify-content:center;z-index:50}
+#modal-box{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:16px;padding:18px;width:min(560px,92vw);max-height:84vh;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#modal-box h3{margin:0}
+#modal-body{overflow:auto;line-height:1.55}
+#modal-body ul{margin:6px 0;padding-left:20px;max-height:40vh;overflow:auto}
+#modal-body input{width:100%}
+#modal-btns{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
+  background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:99px;padding:8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:60}
+
+/* Commander FTP: Total Commander-style panes + status card */
+.pane.active-pane{outline:2px solid var(--accent);outline-offset:-2px}
+#fkeybar{display:flex;gap:6px;align-items:center;padding:6px 10px;flex-wrap:wrap}
+#fkeybar button{font-weight:700;border-radius:10px;padding:6px 14px}
+#progress-wrap{position:fixed;right:18px;bottom:44px;width:340px;z-index:60;
+  background:var(--panel);border:2px solid var(--accent);border-radius:16px;
+  padding:14px;box-shadow:0 10px 30px rgba(90,50,20,.25)}
+#progress-bar{height:16px;border-radius:999px;overflow:hidden;background:var(--panel2)}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2,#f2b8c6));transition:width .2s}
+#progress-text{margin:8px 0;font-size:13px;word-break:break-all}
+#panes.swapped #local-pane{order:2}#panes.swapped #remote-pane{order:1}
+
+/* Core FTP layout reference: toolbar / log / panes / transfer list */
+#toolbar{display:flex;gap:4px;align-items:center;padding:5px 10px;background:var(--panel2);border-bottom:1px solid var(--line)}
+#toolbar button{font-size:17px;border-radius:10px;padding:4px 11px;background:var(--panel)}
+#toolbar button:hover{background:var(--hover)}
+.tool-sep{width:1px;height:22px;background:var(--line);margin:0 5px}
+#logwin{margin:6px 10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.logwin-title{font-size:11px;font-weight:700;color:var(--muted);padding:3px 10px;background:var(--panel2)}
+#log{height:64px;overflow:auto;margin:0;padding:5px 10px;font-size:12px;white-space:pre-wrap}
+#transfer-list{margin:6px 10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.transfer-head,.transfer-row{display:grid;grid-template-columns:1.2fr 1.6fr .7fr .9fr 1.6fr;gap:8px;padding:4px 10px;font-size:12px}
+.transfer-head{font-weight:700;color:var(--accent);background:var(--panel2)}
+#transfer-rows{max-height:92px;overflow:auto}
+.transfer-row .st-done{color:#2e7d32;font-weight:700}
+.transfer-row .st-failed{color:var(--danger);font-weight:700}
+.transfer-row .st-running{color:var(--accent);font-weight:700}
+#ctxmenu{position:fixed;z-index:80;min-width:190px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 10px 28px rgba(90,50,20,.28);padding:5px}
+#ctxmenu button{display:block;width:100%;text-align:left;border:0;background:transparent;
+  padding:7px 12px;border-radius:8px;font-size:13px;color:var(--text)}
+#ctxmenu button:hover{background:var(--hover)}
+#ctxmenu .ctx-sep{height:1px;background:var(--line-soft);margin:4px 6px}
+
+#hintbar{padding:4px 12px;font-size:12px;color:var(--muted)}
+
+/* v2: site tabs, nav icons, bookmark window, long bottom transfer window */
+#sitebar{display:flex;gap:8px;align-items:center;background:var(--panel2);
+  border:1px solid var(--line-soft);border-radius:12px;padding:6px 8px}
+#site-tabs{display:flex;gap:6px}
+.site-tab{border-radius:10px 10px 4px 4px;padding:6px 16px;font-weight:600;max-width:260px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-tab.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.site-tab .dot{color:#2e7d32}
+.site-tab.active .dot{color:inherit}
+.nav-btn{padding:4px 10px;font-size:16px;line-height:1;border-radius:8px;flex:none}
+.nav-btn:disabled{opacity:.35}
+#bm-window{position:fixed;inset:0;background:rgba(0,0,0,.32);display:flex;
+  align-items:center;justify-content:center;z-index:55}
+#bm-window-box{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:16px;padding:16px;width:min(760px,94vw);max-height:86vh;display:flex;
+  flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#bm-window-box header{display:flex;gap:8px;align-items:center}
+#bm-window-box header input{flex:1}
+#bm-window #bm-list{display:flex;flex-direction:column;gap:6px;overflow:auto;flex:none}
+#bm-window .bm-chip{display:flex}
+#bm-window .bm-chip .bm-go{flex:1;text-align:left}
+#transfer-list{flex:none}
+#transfer-rows{max-height:120px}
+#progress-wrap{position:static;width:auto;display:flex;gap:10px;align-items:center;
+  border:0;border-top:2px solid var(--accent);border-radius:0;padding:10px 12px;box-shadow:none}
+#progress-main{flex:1;min-width:0}
+#progress-bar{height:18px}
+#progress-text{margin:6px 0 2px;font-weight:600}
+#progress-bytes{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#progress-queue{font-size:12px;color:var(--muted)}
+
+/* v3: one whole-batch percent + total/current/remaining size & count */
+#progress-top{display:flex;gap:12px;align-items:center}
+#progress-top #progress-bar{flex:1}
+#progress-percent{font-size:22px;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+#progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.progress-stat{background:var(--panel2);border:1px solid var(--line-soft);
+  border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.progress-stat span{font-size:11px;color:var(--muted);font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress-stat strong{font-size:15px;font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+/* v11: clickable sort headers (Name/Size/Modified, both panes) */
+.list-head .sort-head{border:0;background:transparent;color:inherit;font:inherit;
+  font-weight:700;text-align:left;padding:2px 4px;border-radius:6px;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-head .sort-head:hover{background:var(--hover)}
+.list-head .sort-head.sort-active{color:var(--accent)}
+/* v11: per-file progress rows under the whole-transfer percent */
+#file-progress-wrap{margin-top:8px;border-top:1px solid var(--line-soft);padding-top:6px}
+.file-progress-title{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+#file-progress-list{max-height:168px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.file-progress-row{display:grid;grid-template-columns:minmax(140px,1.4fr) minmax(90px,1fr) 58px minmax(150px,1.2fr) 84px;
+  gap:8px;align-items:center;font-size:12px;padding:3px 6px;border-radius:8px;background:var(--panel2)}
+.file-progress-row .fp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.file-progress-row .fp-bar{height:9px;border-radius:99px;overflow:hidden;background:var(--panel);
+  border:1px solid var(--line-soft)}
+.file-progress-row .fp-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2,#f2b8c6));
+  transition:width .2s}
+.file-progress-row .fp-pct{text-align:right;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums}
+.file-progress-row .fp-bytes{color:var(--muted);font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-progress-row .fp-status{color:var(--muted);white-space:nowrap}
+.file-progress-row.st-done .fp-status{color:#2e7d32;font-weight:700}
+.file-progress-row.st-failed .fp-status{color:var(--danger);font-weight:700}
+.file-progress-row.st-running .fp-status{color:var(--accent);font-weight:700}
+.file-progress-row.st-queued{opacity:.72}
