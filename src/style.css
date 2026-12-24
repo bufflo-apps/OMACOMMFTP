@@ -1,0 +1,389 @@
+/* OMA-CommanderFTP v3 - pastel caramel default, 10 common Bufflo themes (themes.css).
+   Program name lives in the title bar only. Version in the bottom corner. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,"Noto Sans","Noto Sans KR",sans-serif;font-size:14px;
+  background:var(--bg);color:var(--text)}
+#app{display:flex;flex-direction:column;height:100vh;padding:8px;gap:8px}
+.spacer{flex:1}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+button{font:inherit;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:5px 12px;cursor:pointer}
+button:hover{background:var(--hover)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+button.primary:hover{background:var(--accent2)}
+button.danger{color:var(--danger)}
+button:disabled{opacity:.45;cursor:default}
+input,select{font:inherit;background:var(--input);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:5px 9px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+
+/* menu bar */
+#menubar{display:flex;align-items:center;gap:2px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:4px 8px;position:relative;z-index:30}
+.menu{position:relative}
+.menu-btn{border:none;background:transparent;border-radius:8px;padding:5px 12px}
+.menu-btn:hover{background:var(--hover)}
+.menu-pop{position:absolute;top:calc(100% + 4px);left:0;min-width:230px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.menu-pop button{display:flex;width:100%;justify-content:space-between;gap:24px;border:none;
+  background:transparent;text-align:left;border-radius:8px;padding:7px 10px}
+.menu-pop button:hover{background:var(--hover)}
+.menu-pop .sep{border-top:1px solid var(--line-soft);margin:5px 2px}
+.menu-pop .hint{color:var(--muted);font-size:12px}
+.bar-label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.bar-btn{border:none;background:transparent}
+.bar-btn:hover{background:var(--hover)}
+
+/* connection + bookmarks */
+#connbar{display:flex;gap:8px;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:8px}
+#host{flex:2}#user{flex:1}#password{flex:1.4}#port{width:84px}
+#bmbar{display:flex;gap:8px;align-items:center;background:var(--panel2);
+  border:1px solid var(--line-soft);border-radius:12px;padding:6px 8px;min-height:44px}
+.bm-title{font-weight:600;white-space:nowrap}
+#bm-list{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bm-chip{display:inline-flex;gap:2px;align-items:stretch}
+.bm-chip .bm-go{border-radius:9px 0 0 9px}
+.bm-chip .bm-edit,.bm-chip .bm-del{border-radius:0;padding:5px 7px;color:var(--muted)}
+.bm-chip .bm-del{border-radius:0 9px 9px 0}
+.bm-chip small{color:var(--muted)}
+.bm-empty{color:var(--muted)}
+
+/* panes */
+#panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.pane{display:flex;flex-direction:column;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.pane header{display:flex;gap:6px;align-items:center;padding:8px;
+  border-bottom:1px solid var(--line-soft);background:var(--panel2)}
+.pane-title{font-weight:700;white-space:nowrap}
+.pane header input{flex:1}
+.pane-tools{display:flex;gap:6px;align-items:center;padding:6px 8px;
+  border-bottom:1px solid var(--line-soft)}
+.pane-tools input[type=text],.pane-tools>input{flex:1}
+.pane-tools label{display:flex;gap:4px;align-items:center;color:var(--muted);white-space:nowrap}
+.list-head,.file-row{display:grid;grid-template-columns:30px 1fr 92px 150px;gap:8px;
+  align-items:center;padding:5px 10px}
+.list-head{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line-soft)}
+.file-list{flex:1;overflow:auto}
+.file-row{cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:8px;margin:1px 4px}
+.file-row:hover{background:var(--hover)}
+.file-row.sel{background:var(--sel)}
+.file-row .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row .fsize,.file-row .fdate{color:var(--muted);font-size:13px;white-space:nowrap}
+.pane footer{padding:6px 10px;color:var(--muted);border-top:1px solid var(--line-soft);font-size:13px}
+.empty-note{padding:28px 18px;text-align:center;color:var(--muted);line-height:1.6}
+
+#transfer-col{display:flex;flex-direction:column;gap:10px;justify-content:center}
+#transfer-col>button{padding:14px 6px;border-radius:14px}
+#progress-wrap{background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:10px;text-align:center}
+#progress-bar{height:12px;background:var(--panel2);border:1px solid var(--line-soft);
+  border-radius:99px;overflow:hidden}
+#progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+#progress-text{margin:8px 0;color:var(--muted);font-size:13px;word-break:break-all}
+
+#log{margin:0;height:92px;overflow:auto;background:var(--panel);color:var(--muted);
+  border:1px solid var(--line-soft);border-radius:12px;padding:8px 10px;
+  font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+#version{position:fixed;right:12px;bottom:6px;font-size:11px;color:var(--pending);
+  background:var(--footer);padding:1px 7px;border-radius:99px;pointer-events:none}
+
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.32);display:flex;
+  align-items:center;justify-content:center;z-index:50}
+#modal-box{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:16px;padding:18px;width:min(560px,92vw);max-height:84vh;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#modal-box h3{margin:0}
+#modal-body{overflow:auto;line-height:1.55}
+#modal-body ul{margin:6px 0;padding-left:20px;max-height:40vh;overflow:auto}
+#modal-body input{width:100%}
+#modal-btns{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
+  background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:99px;padding:8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:60}
+
+/* Commander FTP: Total Commander-style panes + status card */
+.pane.active-pane{outline:2px solid var(--accent);outline-offset:-2px}
+#fkeybar{display:flex;gap:6px;align-items:center;padding:6px 10px;flex-wrap:wrap}
+#fkeybar button{font-weight:700;border-radius:10px;padding:6px 14px}
+#progress-wrap{position:fixed;right:18px;bottom:44px;width:340px;z-index:60;
+  background:var(--panel);border:2px solid var(--accent);border-radius:16px;
+  padding:14px;box-shadow:0 10px 30px rgba(90,50,20,.25)}
+#progress-bar{height:16px;border-radius:999px;overflow:hidden;background:var(--panel2)}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2,#f2b8c6));transition:width .2s}
+#progress-text{margin:8px 0;font-size:13px;word-break:break-all}
+#panes.swapped #local-pane{order:2}#panes.swapped #remote-pane{order:1}
+
+/* Core FTP layout reference: toolbar / log / panes / transfer list */
+#toolbar{display:flex;gap:4px;align-items:center;padding:5px 10px;background:var(--panel2);border-bottom:1px solid var(--line)}
+#toolbar button{font-size:17px;border-radius:10px;padding:4px 11px;background:var(--panel)}
+#toolbar button:hover{background:var(--hover)}
+.tool-sep{width:1px;height:22px;background:var(--line);margin:0 5px}
+#logwin{margin:6px 10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.logwin-title{font-size:11px;font-weight:700;color:var(--muted);padding:3px 10px;background:var(--panel2)}
+#log{height:64px;overflow:auto;margin:0;padding:5px 10px;font-size:12px;white-space:pre-wrap}
+#transfer-list{margin:6px 10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.transfer-head,.transfer-row{display:grid;grid-template-columns:1.2fr 1.6fr .7fr .9fr 1.6fr;gap:8px;padding:4px 10px;font-size:12px}
+.transfer-head{font-weight:700;color:var(--accent);background:var(--panel2)}
+#transfer-rows{max-height:92px;overflow:auto}
+.transfer-row .st-done{color:#2e7d32;font-weight:700}
+.transfer-row .st-failed{color:var(--danger);font-weight:700}
+.transfer-row .st-running{color:var(--accent);font-weight:700}
+#ctxmenu{position:fixed;z-index:80;min-width:190px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 10px 28px rgba(90,50,20,.28);padding:5px}
+#ctxmenu button{display:block;width:100%;text-align:left;border:0;background:transparent;
+  padding:7px 12px;border-radius:8px;font-size:13px;color:var(--text)}
+#ctxmenu button:hover{background:var(--hover)}
+#ctxmenu .ctx-sep{height:1px;background:var(--line-soft);margin:4px 6px}
+
+#hintbar{padding:4px 12px;font-size:12px;color:var(--muted)}
+
+/* v2: site tabs, nav icons, bookmark window, long bottom transfer window */
+#sitebar{display:flex;gap:8px;align-items:center;background:var(--panel2);
+  border:1px solid var(--line-soft);border-radius:12px;padding:6px 8px}
+#site-tabs{display:flex;gap:6px}
+.site-tab{border-radius:10px 10px 4px 4px;padding:6px 16px;font-weight:600;max-width:260px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-tab.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.site-tab .dot{color:#2e7d32}
+.site-tab.active .dot{color:inherit}
+.nav-btn{padding:4px 10px;font-size:16px;line-height:1;border-radius:8px;flex:none}
+.nav-btn:disabled{opacity:.35}
+#bm-window{position:fixed;inset:0;background:rgba(0,0,0,.32);display:flex;
+  align-items:center;justify-content:center;z-index:55}
+#bm-window-box{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:16px;padding:16px;width:min(760px,94vw);max-height:86vh;display:flex;
+  flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#bm-window-box header{display:flex;gap:8px;align-items:center}
+#bm-window-box header input{flex:1}
+#bm-window #bm-list{display:flex;flex-direction:column;gap:6px;overflow:auto;flex:none}
+#bm-window .bm-chip{display:flex}
+#bm-window .bm-chip .bm-go{flex:1;text-align:left}
+#transfer-list{flex:none}
+#transfer-rows{max-height:120px}
+#progress-wrap{position:static;width:auto;display:flex;gap:10px;align-items:center;
+  border:0;border-top:2px solid var(--accent);border-radius:0;padding:10px 12px;box-shadow:none}
+#progress-main{flex:1;min-width:0}
+#progress-bar{height:18px}
+#progress-text{margin:6px 0 2px;font-weight:600}
+#progress-bytes{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#progress-queue{font-size:12px;color:var(--muted)}
+
+/* v3: one whole-batch percent + total/current/remaining size & count */
+#progress-top{display:flex;gap:12px;align-items:center}
+#progress-top #progress-bar{flex:1}
+#progress-percent{font-size:22px;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+#progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.progress-stat{background:var(--panel2);border:1px solid var(--line-soft);
+  border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.progress-stat span{font-size:11px;color:var(--muted);font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress-stat strong{font-size:15px;font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+/* v11: clickable sort headers (Name/Size/Modified, both panes) */
+.list-head .sort-head{border:0;background:transparent;color:inherit;font:inherit;
+  font-weight:700;text-align:left;padding:2px 4px;border-radius:6px;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-head .sort-head:hover{background:var(--hover)}
+.list-head .sort-head.sort-active{color:var(--accent)}
+/* v11: per-file progress rows under the whole-transfer percent */
+#file-progress-wrap{margin-top:8px;border-top:1px solid var(--line-soft);padding-top:6px}
+.file-progress-title{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+#file-progress-list{max-height:168px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.file-progress-row{display:grid;grid-template-columns:minmax(140px,1.4fr) minmax(90px,1fr) 58px minmax(150px,1.2fr) 84px;
+  gap:8px;align-items:center;font-size:12px;padding:3px 6px;border-radius:8px;background:var(--panel2)}
+.file-progress-row .fp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.file-progress-row .fp-bar{height:9px;border-radius:99px;overflow:hidden;background:var(--panel);
+  border:1px solid var(--line-soft)}
+.file-progress-row .fp-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2,#f2b8c6));
+  transition:width .2s}
+.file-progress-row .fp-pct{text-align:right;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums}
+.file-progress-row .fp-bytes{color:var(--muted);font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-progress-row .fp-status{color:var(--muted);white-space:nowrap}
+.file-progress-row.st-done .fp-status{color:#2e7d32;font-weight:700}
+.file-progress-row.st-failed .fp-status{color:var(--danger);font-weight:700}
+.file-progress-row.st-running .fp-status{color:var(--accent);font-weight:700}
+.file-progress-row.st-queued{opacity:.72}
+
+/* v14 merge: screen must not break during a big transfer.
+   Screenshot 2026-12-24: log + transfer list + per-file rows took
+   the whole height and the two file panes were squeezed to a strip.
+   Panes keep a minimum height; the transfer window is capped and
+   scrolls inside itself instead of pushing the panes away. */
+#app{overflow:hidden}
+#menubar,#sitebar,#connbar,#logwin,#hintbar{flex:none}
+#connbar{flex-wrap:wrap}
+#log{height:48px}
+#panes{flex:1 1 auto;min-height:240px}
+.pane{min-height:0}
+.file-list{min-height:80px}
+#transfer-list{flex:0 1 auto;max-height:34vh;overflow:auto;min-height:0}
+#transfer-rows{max-height:56px}
+.transfer-row span,.transfer-head span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#progress-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#file-progress-list{max-height:92px}
+#ctxmenu{min-width:220px;max-height:calc(100vh - 12px);overflow:auto}
+#ctxmenu button:disabled{opacity:.4;cursor:default}
+.cmp-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.cmp-stat{background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px}
+.cmp-stat strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.cmp-stat span{color:var(--muted);font-size:12px;font-weight:700}
+.cmp-paths{color:var(--muted);font-size:13px;word-break:break-all}
+@media (max-height:760px){
+  #log{height:36px}
+  #transfer-list{max-height:30vh}
+  #file-progress-list{max-height:64px}
+  .progress-stat strong{font-size:13px}
+}
+
+/* v15: visible toolbar, usable log, CuteFTP-style queue table,
+   bookmark manager (list left / edit right), status bar.
+   Modal sits ABOVE the bookmark window (v14 delete/import confirm
+   opened at z50 under the z55 bookmark window = invisible). */
+#modal{z-index:90}
+#toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:6px 8px;flex:none}
+#toolbar button{padding:6px 14px;font-weight:600}
+#logwin{margin:0;flex:none}
+.logwin-head{display:flex;gap:6px;align-items:center;padding:3px 8px;background:var(--panel2)}
+.logwin-head button{padding:2px 10px;font-size:12px;border-radius:7px}
+#log{height:84px}
+#logwin.collapsed #log{display:none}
+#transfer-list{flex:0 1 auto;max-height:40vh;display:flex;flex-direction:column}
+.transfer-toolbar{display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--panel2);
+  border-bottom:1px solid var(--line-soft);flex:none;flex-wrap:wrap}
+.transfer-toolbar button{padding:3px 12px;font-size:13px}
+.transfer-head,.transfer-row{display:grid;gap:8px;padding:4px 10px;font-size:12px;align-items:center;
+  grid-template-columns:minmax(120px,1.3fr) 92px 86px minmax(110px,1fr) minmax(110px,1.2fr) minmax(110px,1.2fr) minmax(90px,1fr) 118px}
+#transfer-rows{max-height:104px;overflow:auto;flex:none}
+.transfer-row .tr-bar{height:9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line-soft);overflow:hidden;display:block}
+.transfer-row .tr-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2,#f2b8c6))}
+.transfer-row .st-cancelled{color:var(--muted);font-weight:700}
+#progress-wrap{overflow:auto;min-height:0}
+#file-progress-list{max-height:110px}
+#statusbar{display:flex;gap:18px;flex-wrap:wrap;padding:4px 12px;font-size:12px;color:var(--muted);
+  background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;flex:none}
+#bm-window-box{width:min(980px,96vw);height:min(640px,92vh)}
+#bm-manager{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.1fr);gap:14px;flex:1;min-height:0}
+#bm-window #bm-list{display:flex;flex-direction:column;gap:4px;overflow:auto;border:1px solid var(--line-soft);
+  border-radius:12px;padding:6px;background:var(--panel2)}
+.bm-row{display:flex;gap:8px;align-items:center;text-align:left;width:100%;padding:7px 10px;border-radius:9px}
+.bm-row.sel{outline:2px solid var(--accent);background:var(--sel)}
+.bm-badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--accent);
+  color:var(--on-accent);flex:none}
+.bm-row-main{min-width:0;flex:1}
+.bm-row-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-row-sub{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bm-form{display:flex;flex-direction:column;gap:9px;overflow:auto;padding-right:2px}
+#bm-form label{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px;font-weight:700}
+#bm-form input,#bm-form select{color:var(--text);font-weight:400}
+.bm-form-row{display:grid;grid-template-columns:110px 1fr;gap:9px}
+.bm-form-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+@media (max-height:760px){#log{height:56px}#transfer-list{max-height:36vh}#file-progress-list{max-height:76px}}
+@media (max-width:900px){#bm-manager{grid-template-columns:1fr}.transfer-head{display:none}
+  .transfer-row{grid-template-columns:1fr 1fr}}
+
+/* v16: smaller font (CSS var, A-/A+ buttons), bottom tabs
+   (transfer status / log), per-item transfer rows with cancel.
+   v15 rows were one-per-job and per-file rows were buried under
+   the aggregate card in a capped scrolling box. */
+:root{--fs:12px}
+body{font-size:var(--fs)}
+button{padding:3px 10px;border-radius:8px}
+input,select{padding:3px 8px;border-radius:8px}
+#app{gap:6px;padding:6px}
+#toolbar button{font-size:var(--fs);padding:4px 10px;font-weight:600}
+#font-size-label{font-size:calc(var(--fs) - 1px);min-width:34px;text-align:center}
+.list-head,.file-row{padding:2px 8px;gap:6px}
+.file-row .fsize,.file-row .fdate{font-size:calc(var(--fs) - 1px)}
+.file-row input[type=checkbox]{width:15px;height:15px;margin:0;cursor:pointer}
+.pane footer{font-size:calc(var(--fs) - 1px);padding:3px 8px}
+.pane header{padding:5px 8px}
+.pane-tools{padding:4px 8px}
+#panes{min-height:200px}
+#bottom-panel{flex:none;display:flex;flex-direction:column;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:150px}
+#bottom-resize{height:7px;cursor:ns-resize;flex:none;background:var(--panel2);
+  border-bottom:1px solid var(--line-soft)}
+#bottom-resize:hover{background:var(--hover)}
+#bottom-tabs{display:flex;gap:4px;align-items:center;padding:4px 8px 0;flex:none;
+  background:var(--panel2);border-bottom:1px solid var(--line)}
+.bottom-tab{border-radius:9px 9px 0 0;border-bottom:0;padding:4px 16px;font-weight:700;
+  background:transparent;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
+.bottom-tab.active{background:var(--panel);color:var(--text);
+  box-shadow:inset 0 2px 0 var(--accent)}
+.tab-badge{background:var(--accent);color:var(--on-accent);border-radius:99px;
+  padding:0 7px;font-size:calc(var(--fs) - 1px);font-weight:800}
+.bottom-page{flex:1;display:flex;flex-direction:column;min-height:0}
+.transfer-toolbar{padding:4px 8px}
+.transfer-toolbar button{font-size:var(--fs);padding:3px 12px}
+.conc-stepper{display:inline-flex;gap:5px;align-items:center;color:var(--muted)}
+.conc-stepper button{padding:1px 10px;font-weight:800}
+.conc-stepper strong{min-width:22px;text-align:center;color:var(--text);
+  font-variant-numeric:tabular-nums}
+#progress-wrap{display:flex;gap:10px;align-items:center;padding:5px 10px;
+  border-top:0;border-bottom:1px solid var(--line-soft);overflow:visible}
+#progress-wrap #progress-bar{flex:0 0 220px;height:12px}
+#progress-percent{font-size:calc(var(--fs) + 4px);min-width:52px}
+#progress-text{margin:0;font-size:var(--fs);flex:0 1 auto}
+#progress-bytes{font-size:calc(var(--fs) - 1px)}
+.transfer-head,.transfer-row{display:grid;gap:7px;padding:3px 10px;
+  font-size:var(--fs);align-items:center;
+  grid-template-columns:minmax(130px,1.4fr) 104px minmax(130px,1fr) minmax(140px,1.1fr) minmax(100px,1fr) minmax(100px,1fr) minmax(110px,1.1fr) 104px 76px}
+.transfer-head{flex:none;position:sticky;top:0;z-index:1}
+#transfer-rows{flex:1;overflow:auto;max-height:none;min-height:0}
+.transfer-row{border-bottom:1px solid var(--line-soft)}
+.transfer-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.transfer-row .tr-name{font-weight:600}
+.transfer-row .tr-size,.transfer-row .tr-time{color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.transfer-row .tr-prog{display:flex;gap:7px;align-items:center}
+.transfer-row .tr-bar{flex:1;height:9px;border-radius:99px;background:var(--panel2);
+  border:1px solid var(--line-soft);overflow:hidden;display:block}
+.transfer-row .tr-fill{display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent2,#f2b8c6));
+  transition:width .2s}
+.transfer-row .tr-pct{font-weight:800;color:var(--accent);min-width:44px;
+  text-align:right;font-variant-numeric:tabular-nums}
+.transfer-row.st-queued{opacity:.75}
+.transfer-row .st-done{color:#2e7d32;font-weight:700}
+.transfer-row .st-failed{color:var(--danger);font-weight:700}
+.transfer-row .st-cancelled{color:var(--muted);font-weight:700}
+.transfer-row .st-cancelling{color:var(--danger);font-weight:700}
+.transfer-row .st-running,.transfer-row .st-retrying{color:var(--accent);font-weight:700}
+.tr-cancel{padding:1px 8px;font-size:calc(var(--fs) - 1px);color:var(--danger);
+  border-color:var(--danger);white-space:nowrap}
+.tr-cancel:disabled{color:var(--muted);border-color:var(--line-soft)}
+#panel-log .logwin-head{flex:none}
+#log{flex:1;height:auto;min-height:0;border:0;border-radius:0;
+  font-size:calc(var(--fs) - .5px);line-height:1.45}
+#statusbar{font-size:calc(var(--fs) - 1px);padding:3px 10px}
+#hintbar{font-size:calc(var(--fs) - 1px);padding:2px 10px}
+@media (max-width:1100px){
+  .transfer-head{display:none}
+  .transfer-row{grid-template-columns:minmax(120px,1.4fr) 96px minmax(120px,1fr) minmax(130px,1.1fr) minmax(100px,1fr) 104px 76px}
+  .transfer-row .tr-src,.transfer-row .tr-dst{display:none}
+}
+
+/* v17: dynamic site tabs, cursor row, per-pane select buttons */
+#site-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.site-tab{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.site-tab-name{cursor:pointer}
+.site-close{border:none;background:transparent;padding:0 2px;font-size:14px;line-height:1;cursor:pointer;color:inherit;opacity:.65}
+.site-close:hover{opacity:1}
+#site-add{font-weight:700;padding:4px 10px}
+#site-add:disabled{opacity:.4}
+.file-row.cursor{outline:1.5px solid var(--accent);outline-offset:-1.5px}
+.file-list:focus{outline:none}
+.pane-tools{display:flex;gap:6px;align-items:center}
+.pane-tools button{white-space:nowrap}
+
+/* v18: sticky-selection toggle */
+#tool-sel-sticky.toggle-on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}

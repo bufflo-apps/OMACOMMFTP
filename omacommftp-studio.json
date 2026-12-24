@@ -1,0 +1,180 @@
+{
+ "apps": [
+  {
+   "id": "omacommftp",
+   "name": "OMA-Commander",
+   "kind": "desktop",
+   "latest": "v18",
+   "zip_prefix": "omacommftp",
+   "github": "",
+   "site": "",
+   "links": [],
+   "alarm_seen_version": "",
+   "last_run_method": "",
+   "design": "One commander app for SSH (SFTP/SCP), FTP and Rclone: protocol picker in the connection bar, Total Commander two panes, up to 10 site tabs (+/x), bookmark window (ssh/ftp/rclone), log window, bottom transfer window with one whole-batch percent + per-file rows, right-click menu (open/rename/move/upload/download/mkdir/delete/compare). Panes keep minimum height during transfers; transfer window capped and scrolls. Pastel caramel, 10 themes, English default/Korean saved, name in title bar only, version in footer.",
+   "features": [
+    "v18: sticky multi-select default ON (plain click adds, click selected toggles off, shift/drag/right-click union, arrows cursor-only, double-click keeps selection; toolbar Keep-selection toggle for classic single-select)",
+    "v17: remote click fix (rows resolve by name, in-place selection, scroll preserved, drag-select >5px), dynamic site tabs 1..10 (+/x, per-tab selection/filter/scroll, descriptors persisted without passwords), select-all per-pane buttons + labelled toolbar + Ctrl/Cmd+A",
+    "v16: per-item transfer rows (queued/running/done/failed/cancelled, own bar/%/speed), per-row cancel kills only that item's process group, cancel-all sticky, bottom tabs Transfers/Log with badges + drag resize, parallel stepper, multi-select buttons/drag/Space + selection kept on refresh, 12px font with A-/A+",
+    "v15: bookmark manager (list+edit form, badges, search, duplicate/reorder, .bak), CuteFTP queue table, rolling speed, status bar, real cancel (in-flight+queue), retry/clear, toolbar, timestamped log copy/save",
+    "Merged: CommanderFTP v13 (SSH/FTP) + CommanderRclone v6 (rclone remote, find-remotes bookmark-all, folder compare, upload only different) in one app, protocol picker SSH/FTP/Rclone",
+    "Rename file/folder everywhere: right-click Rename or Shift+F6, local/SSH/FTP/Rclone, prefilled name, refuses overwrite",
+    "Screen-break fix: file panes keep minimum height during big transfers; bottom transfer window capped (34vh) and scrolls inside; long source lists ellipsize instead of wrapping the window tall",
+    "Right-click menu fixed: Open/Rename/Move entries, disabled items greyed, menu clamps and scrolls inside the window, Esc/resize closes",
+    "Old CommanderRclone bookmarks read in automatically; SSH/FTP bookmarks/settings unchanged (id omacommftp kept)",
+    "Whole-transfer percent fix: only kind=done events complete an item in batch totals; per-file running/failed/retrying events no longer make overall progress start at 100%",
+    "Per-file progress rows under whole-transfer percent: name/bar/%/bytes/status per selected file, parallel items independent, folder row shows inner completed count",
+    "Right-click menu fixed, includes navigation and bookmark window",
+    "Bookmark separate window with search; import from BuffloExplorer"
+   ],
+   "memo": "Bufflo 2026-12-24 20:47: merge FTP/SSH/Rclone into one, fix broken screen (screenshot: panes squeezed by transfer window), directory rename, right-click menu. App number 005 (CommanderRclone 006 is superseded by this merge).",
+   "versions": [
+    {
+     "version": "v18",
+     "date": "2026-12-25",
+     "note": "Sticky multi-select: plain click adds (A,B,C=3), toggle off per file, shift/drag/right-click union with pre-click selection, arrows cursor-only, double-click transfers set/single without wiping; Keep-selection toolbar toggle (default on, persisted) restores classic single-select.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "version": "v17",
+     "date": "2026-12-25",
+     "note": "Remote folder click fix (scrollTop read after clearing list made it jump to top; now name-resolved rows + in-place selection), site tabs dynamic 1..10 (+ add, x close, per-tab state, no passwords persisted), select-all per-pane buttons/labelled toolbar/Ctrl+A recomputing visible list.",
+     "blocked": true,
+     "status": "이전",
+     "memo": "v18 사용, 이전 버전 빌드 금지"
+    },
+    {
+     "version": "v16",
+     "date": "2026-12-24",
+     "note": "Parallel transfers visible per item row, per-row cancel (only that item's curl/scp/sftp/rclone group; queued skipped, no retry resurrection), cancel-all, bottom tabs Transfers/Log with badges and drag-resize, parallel stepper, multi-select buttons/drag/Space/arrows + selection preserved on refresh, smaller 12px font with A-/A+.",
+     "blocked": true,
+     "status": "이전",
+     "memo": "v17 사용, 이전 버전 빌드 금지"
+    },
+    {
+     "version": "v15",
+     "date": "2026-12-24",
+     "note": "Transfer status/buttons/log/bookmark manager fix: bookmark manager list+edit form (badges/search/duplicate/reorder, confirm modal z-index fix, .bak fallback), CuteFTP-style queue table with live job+file progress and rclone speed, rolling speed/ETA, status bar, cancel stops in-flight curl/scp/sftp/rclone + clears queue, retry/clear buttons, visible toolbar, timestamped log with copy/save/clear/hide.",
+     "blocked": true,
+     "status": "이전",
+     "memo": "v16 사용, 이전 버전 빌드 금지"
+    },
+    {
+     "version": "v14",
+     "date": "2026-12-24",
+     "note": "Merged CommanderFTP v13 + CommanderRclone v6 into OMA-Commander (SSH/FTP/Rclone protocol picker); rename (right-click/Shift+F6) local/SSH/FTP/Rclone; transfer-window screen-break fix (pane min-height, capped scrolling transfer window); right-click menu open/rename/move + clamp/scroll/disabled states.",
+     "blocked": true,
+     "status": "이전",
+     "memo": "v15 사용, 이전 버전 빌드 금지"
+    },
+    {
+     "version": "v13",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-CommanderFTP (OMA- distribution naming). No feature change.",
+     "blocked": true,
+     "status": "이전",
+     "memo": "v14 사용, 이전 버전 빌드 금지"
+    },
+    {
+     "version": "v1",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "First version: commander two-pane FTP/SFTP, bookmarks, resume, parallel max 16 with auto-reduce retry, queue + status card, F-keys, pastel caramel icon, studio json."
+    },
+    {
+     "version": "v2",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Back/forward/up/home + mouse buttons, right-click fix, 3 site tabs, bookmark window, bottom long transfer window with bytes/speed, connect-delay fix."
+    },
+    {
+     "version": "v3",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Bottom transfer window: total/transferred/remaining size+count and one whole-transfer percent (active + queued), not per-file progress."
+    },
+    {
+     "version": "v4",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Real transfer totals: folders expand to actual file count/bytes (local walk, FTP recursive list, SSH find+stat) instead of 1 item / 0 B; size column always B/KB/MB/GB unit; Ctrl/Shift/checkbox multi-select of files+folders fixed in both panes, Ctrl+A/Esc, double-click transfers whole selection."
+    },
+    {
+     "version": "v5",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Large-file (2.7GB) failure fix: SSH keepalive 5s x2 -> 15s x8 (10s stall killed transfers), FTP stall window 30s -> 120s, dropped big files auto-retry with resume (FTP -C -, SFTP reget/reput, 4 attempts, partial kept, FTP partial no longer deleted as folder), size-checked reput/reget, failure reason + exit code shown in transfer window/row/toast."
+    },
+    {
+     "version": "v6",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "SSH folder double-click fix: first click re-render replaced the row so dblclick never fired; second mousedown (detail=2) opens folder (SSH/FTP/local), Enter opens selected folder, SSH ls -laL so symlink-to-folder is enterable, remote path reverts if listing fails, FTP empty-path join fixed."
+    },
+    {
+     "version": "v7",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "SFTP tilde-path fix: put/reput/get/reget and scp paths normalized (~/coreftp-test/ai_search.db -> coreftp-test/ai_search.db, ~ -> .) so SFTP no longer opens /home/z/~/... literally; core test added; local ~ expands to home."
+    },
+    {
+     "version": "v8",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Real-time byte progress: destination size polled during transfer (local file/dir download, SSH stat/du upload, FTP SIZE upload) and sent as in-flight byte events, so one 3.1GB file no longer jumps 0% -> 100%; percent one decimal, speed/ETA from live bytes, resume starts at partial, overwrite does not flash old size."
+    },
+    {
+     "version": "v9",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Compile fix only: added missing match keyword before recursive ftp_download_p result arms in src/ftp_ssh.rs (v8 error at line 319, expected operator found {). No behavior change from v8."
+    },
+    {
+     "version": "v10",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Remaining-count real-time fix: progress events carry completed real files inside folder items (FTP exact per finished entry; SSH folder up/down manifest size-match polling during scp -r), so 360-file folder upload remaining count falls file by file instead of staying until the folder ends. Frontend derives done count from max(filesDone, finished top-level expanded counts), no double count."
+    },
+    {
+     "version": "v11",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v12 사용, 이전 버전 빌드 금지",
+     "note": "Size sorting both panes (click Name/Size/Modified header, again reverses, first Size click biggest first, folders first, exact bytes, per-pane saved) + per-file progress rows: backend job-progress now carries itemIndex/itemBytesDone/itemFilesDone/status (running/done/failed/retrying/cancelled), frontend shows one live row per selected file/folder under the whole-transfer percent; folder row shows inner completed count."
+    },
+    {
+     "version": "v12",
+     "date": "2026-12-23",
+     "status": "이전",
+     "blocked": true,
+     "memo": "v14 사용, 이전 버전 빌드 금지",
+     "note": "Whole-transfer percent fix: frontend setProgress only tops an item up to full size/count on kind=done; v11 kind=item running/failed/retrying events (added for per-file rows) were treated as completions, so up to 16 parallel starts added their full size/count and overall percent began at 100% while per-file rows were normal."
+    }
+   ],
+   "app_no": 5
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[package]
+name = "omacommftp-core"
+version = "0.5.0"
+edition = "2021"
+description = "OMA-Commander core logic (SSH/FTP/Rclone listing parse, host/remote checks, remote paths, local listing, rename)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
