@@ -1,5 +1,7 @@
 # OMA-CommanderFTP v13 (0.13.0)
 
+![OMA-Commander screenshot](docs/screenshot.png)
+
 > v13 (0.13.0): renamed from OMA Commander FTP to OMA-CommanderFTP (OMA- = public distribution, Bufflo = internal). No feature change. Do not build v12 or older for distribution.
 
 
